@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ post.title }}{% endblock %}
+
+{% block content %}
+<article class="detail-card">
+    <div class="post-meta" style="margin-bottom:0.8rem">
+        <span class="badge-cat">{{ post.category.name }}</span>
+        <span class="meta-date">{{ post.created_at|date:"d M Y, H:i" }} WIB</span>
+        <span class="meta-date">&bull; Penulis: <strong>{{ post.author.username }}</strong></span>
+    </div>
+
+    <h1>{{ post.title }}</h1>
+    <div class="detail-slug">Slug URL: <code>{{ post.slug|default:"(belum diisi)" }}</code></div>
+
+    <div class="detail-body">
+        {{ post.content|linebreaks }}
+    </div>
+
+    <div class="detail-actions">
+        <a href="/" class="btn-secondary">&larr; Kembali ke Beranda</a>
+        <a href="/admin/blog/post/{{ post.id }}/change/" class="btn-primary">Edit di Django Admin</a>
+    </div>
+</article>
+{% endblock %}

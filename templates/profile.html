@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}Profil {{ user.username }}{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+    <!-- HALAMAN PROFIL TERPROTEKSI @login_required -> POST ke profile() di Langkah 4 -->
+    <section class="auth-card">
+        <span class="badge-cat">Pengaturan Profil</span>
+        <h1>Profil {{ user.username }}</h1>
+        <p class="auth-desc">Perbarui nama tampilan dan alamat email akunmu.</p>
+
+        <form method="POST" class="form-vertical">
+            {% csrf_token %}
+            <div class="form-group">
+                <label>Username (tidak dapat diubah)</label>
+                <input type="text" value="{{ user.username }}" disabled>
+            </div>
+            <div class="form-group">
+                <label for="first_name">Nama Lengkap</label>
+                <input type="text" id="first_name" name="first_name" value="{{ user.first_name }}" placeholder="Contoh: Budi Santoso">
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" value="{{ user.email }}" placeholder="budi@kampus.ac.id" required>
+            </div>
+
+            <div style="display:flex;gap:0.65rem;justify-content:flex-end;margin-top:0.25rem">
+                <a href="/dashboard/" class="btn-secondary">Kembali</a>
+                <button type="submit" class="btn-primary">Simpan Profil</button>
+            </div>
+        </form>
+    </section>
+</div>
+{% endblock %}

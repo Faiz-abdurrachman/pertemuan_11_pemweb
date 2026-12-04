@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block title %}Daftar Artikel{% endblock %}
+
+{% block content %}
+<section class="hero-card">
+    <div class="hero-top">
+        <div>
+            <h1>Artikel &amp; Berita Kampus</h1>
+            <p class="hero-desc">Seluruh artikel di halaman ini dikelola langsung lewat <strong>Django Admin</strong> (<code>/admin</code>) dan diambil menggunakan <strong>Django ORM</strong>.</p>
+        </div>
+        <!-- {{ total }} berasal dari Post.objects.filter(is_published=True).count() -->
+        <span class="badge-count">Total: {{ total }} Artikel</span>
+    </div>
+
+    <!-- FORM PENCARIAN & FILTER KATEGORI -> mengirim ?cari=...&kategori=... ke post_list() -->
+    <form action="/" method="GET" class="query-toolbar">
+        <input type="text" name="cari" value="{{ cari }}" placeholder="Cari judul artikel...">
+        <select name="kategori" onchange="this.form.submit()">
+            <option value="">Semua Kategori</option>
+            {% for c in categories %}
+                <option value="{{ c.slug }}" {% if kat == c.slug %}selected{% endif %}>{{ c.name }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit" class="btn-primary">Cari</button>
+        {% if cari or kat %}
+            <a href="/" class="btn-secondary">Reset</a>
+        {% endif %}
+    </form>
+</section>
+
+<!-- DAFTAR ARTIKEL -> looping variabel posts dari blog/views.py -->
+<div class="post-grid">
+    {% for post in posts %}
+    <article class="post-card">
+        <div class="post-meta">
+            <span class="badge-cat">{{ post.category.name }}</span>
+            <span class="meta-date">{{ post.created_at|date:"d M Y" }}</span>
+        </div>
+        <h2><a href="/post/{{ post.id }}/">{{ post.title }}</a></h2>
+        <p class="post-excerpt">{{ post.content|truncatewords:24 }}</p>
+        <div class="post-footer">
+            <span class="author-tag">Penulis: <strong>{{ post.author.username }}</strong></span>
+            <a href="/post/{{ post.id }}/" class="read-more">Baca selengkapnya &rarr;</a>
+        </div>
+    </article>
+    {% empty %}
+    <div class="empty-state">
+        <h3>Belum ada artikel yang dipublikasikan</h3>
+        <p>Masuk ke <a href="/admin/"><strong>Panel Admin (/admin)</strong></a>, buat minimal 1 Kategori dan 1 Artikel, lalu refresh halaman ini!</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
