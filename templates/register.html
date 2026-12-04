@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block title %}Registrasi Akun{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+    <!-- FORM REGISTER -> dirender dari RegisterForm(UserCreationForm) di Langkah 2 & 3 -->
+    <section class="auth-card">
+        <span class="badge-cat">Buat Akun Baru</span>
+        <h1>Registrasi Pengguna</h1>
+        <p class="auth-desc">Password wajib minimal 8 karakter, tidak seluruhnya angka, dan tidak terlalu umum.</p>
+
+        <form method="POST" class="django-form">
+            {% csrf_token %}
+            <!-- form.as_p otomatis merender input + pesan validasi Django -->
+            {{ form.as_p }}
+            <button type="submit" class="btn-primary" style="width:100%;margin-top:0.5rem">Daftar Akun</button>
+        </form>
+
+        <p class="auth-switch">Sudah punya akun? <a href="/login/">Login di sini</a></p>
+    </section>
+</div>
+{% endblock %}

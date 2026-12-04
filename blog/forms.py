@@ -1,0 +1,9 @@
+from django import forms
+from django.contrib.auth.models import User
+from django.contrib.auth.forms import UserCreationForm
+
+# ---------------------------------------------------------------------
+# [LANGKAH 2] FORM REGISTRASI USER (EXTEND USERCREATIONFORM)
+# Fungsi : Membuat form daftar akun (username, email, password1, password2)
+# Aksi   : Tempel (paste) kode Langkah 2 tepat di bawah garis ini:
+# ---------------------------------------------------------------------

@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+    <!-- FORM LOGIN -> mengirim POST ke login_view() di Langkah 3 -->
+    <section class="auth-card">
+        <span class="badge-cat">Autentikasi Pengguna</span>
+        <h1>Login ke Akun</h1>
+        <p class="auth-desc">Masukkan username dan password yang sudah kamu daftarkan.</p>
+
+        <form method="POST" class="form-vertical">
+            <!-- WAJIB di setiap form POST Django untuk proteksi CSRF -->
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" placeholder="Masukkan username" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Masukkan password" required>
+            </div>
+
+            <button type="submit" class="btn-primary" style="width:100%">Masuk Sekarang</button>
+        </form>
+
+        <p class="auth-switch">Belum punya akun? <a href="/register/">Daftar di sini</a></p>
+    </section>
+</div>
+{% endblock %}
