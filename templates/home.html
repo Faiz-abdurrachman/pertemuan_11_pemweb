@@ -1,10 +1,45 @@
 {% extends 'base.html' %}
 {% block title %}Beranda - Ruang Member{% endblock %}
 {% block content %}
-<section class="panel hero">
-    <span class="eyebrow">PRAKTIKUM P11</span>
-    <h1>Sistem Autentikasi Django yang Simpel</h1>
-    <p class="lead">Uji daftar akun, login dengan sesi, proteksi halaman dengan <code>@login_required</code>, dan logout aman.</p>
+<section class="panel">
+    <div class="mascot-row">
+        {% if user.is_authenticated %}
+        <div class="mascot-badge mint" aria-hidden="true">
+            <svg width="42" height="42" viewBox="0 0 48 48" fill="none">
+                <path d="M16 21V14a8 8 0 0 1 15.2-3.4" stroke="#047857" stroke-width="3.2" stroke-linecap="round"/>
+                <rect x="9" y="20" width="30" height="22" rx="9" fill="#D1FAE5" stroke="#047857" stroke-width="2.6"/>
+                <path d="M17.5 30c1-1.6 3-1.6 4 0" stroke="#065F46" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M26.5 30c1-1.6 3-1.6 4 0" stroke="#065F46" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M21 34.5c1.5 1.8 4.5 1.8 6 0" stroke="#065F46" stroke-width="2.2" stroke-linecap="round"/>
+                <circle cx="15" cy="33" r="2.2" fill="#FDA4AF" opacity="0.7"/>
+                <circle cx="33" cy="33" r="2.2" fill="#FDA4AF" opacity="0.7"/>
+            </svg>
+        </div>
+        {% else %}
+        <div class="mascot-badge" aria-hidden="true">
+            <svg width="42" height="42" viewBox="0 0 48 48" fill="none">
+                <path d="M16 21V15a8 8 0 0 1 16 0v6" stroke="#BE123C" stroke-width="3.2" stroke-linecap="round"/>
+                <rect x="9" y="20" width="30" height="22" rx="9" fill="#FFE4EA" stroke="#BE123C" stroke-width="2.6"/>
+                <circle cx="19" cy="30" r="2.2" fill="#241118"/>
+                <circle cx="29" cy="30" r="2.2" fill="#241118"/>
+                <path d="M22 35h4" stroke="#241118" stroke-width="2.2" stroke-linecap="round"/>
+                <circle cx="14.5" cy="33.5" r="2.3" fill="#FB7185" opacity="0.45"/>
+                <circle cx="33.5" cy="33.5" r="2.3" fill="#FB7185" opacity="0.45"/>
+            </svg>
+        </div>
+        {% endif %}
+
+        <div>
+            {% if user.is_authenticated %}
+                <span class="pill-tag mint"><span class="pill-dot"></span>Sesi aktif · {{ user.username }}</span>
+                <h1>Selamat datang lagi, {{ user.username }}!</h1>
+            {% else %}
+                <span class="pill-tag"><span class="pill-dot"></span>Praktikum P11 · Ruang Member</span>
+                <h1>Sistem Login Django yang Simpel</h1>
+            {% endif %}
+            <p class="lead">Coba alur daftar akun, login dengan sesi, proteksi pintu <code>@login_required</code>, dan logout aman lewat POST.</p>
+        </div>
+    </div>
 
     <div class="actions">
         <a href="/dashboard/" class="btn-solid">Buka Dashboard</a>
@@ -14,12 +49,19 @@
         {% endif %}
     </div>
 
-    <div class="status-bar">
-        {% if user.is_authenticated %}
-            Status saat ini: <strong>Sudah login sebagai {{ user.username }}</strong>
-        {% else %}
-            Status saat ini: <strong>Tamu (belum login)</strong>. Klik "Buka Dashboard" untuk melihat proteksi aktif.
-        {% endif %}
+    <div class="state-strip">
+        <div class="state-card{% if user.is_authenticated %} mint{% else %} warn{% endif %}">
+            <span class="state-k">Status Kamu</span>
+            <span class="state-v">{% if user.is_authenticated %}Member ({{ user.username }}){% else %}Tamu (belum login){% endif %}</span>
+        </div>
+        <div class="state-card{% if user.is_authenticated %} mint{% endif %}">
+            <span class="state-k">Cookie Browser</span>
+            <span class="state-v">{% if user.is_authenticated %}sessionid aktif{% else %}belum ada sesi{% endif %}</span>
+        </div>
+        <div class="state-card{% if user.is_authenticated %} mint{% else %} warn{% endif %}">
+            <span class="state-k">Pintu /dashboard/</span>
+            <span class="state-v">{% if user.is_authenticated %}Terbuka (200 OK){% else %}Digembok satpam{% endif %}</span>
+        </div>
     </div>
 </section>
 {% endblock %}
