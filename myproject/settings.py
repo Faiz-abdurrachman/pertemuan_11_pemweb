@@ -2,9 +2,9 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-SECRET_KEY = 'django-insecure-praktikum-p11-blog-auth-dev-only'
+SECRET_KEY = 'django-insecure-praktikum-pemweb-p11-ruang-member'
 DEBUG = True
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['127.0.0.1', 'localhost']
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -13,7 +13,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'blog',
+    'akun',
 ]
 
 MIDDLEWARE = [
@@ -66,10 +66,10 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 STATICFILES_DIRS = [BASE_DIR / 'static']
-
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 # ---------------------------------------------------------------------
-# [LANGKAH 1] ARAHKAN @login_required KE ROUTE '/login/'
+# [LANGKAH 1] ARAHKAN @login_required KE HALAMAN LOGIN KITA
+# Aksi : Tempel 1 baris LOGIN_URL tepat di bawah garis ini
 # ---------------------------------------------------------------------
 LOGIN_URL = 'login'

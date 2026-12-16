@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Beranda - Ruang Member{% endblock %}
+{% block content %}
+<section class="panel hero">
+    <span class="eyebrow">PRAKTIKUM P11</span>
+    <h1>Sistem Autentikasi Django yang Simpel</h1>
+    <p class="lead">Uji daftar akun, login dengan sesi, proteksi halaman dengan <code>@login_required</code>, dan logout aman.</p>
+
+    <div class="actions">
+        <a href="/dashboard/" class="btn-solid">Buka Dashboard</a>
+        {% if not user.is_authenticated %}
+            <a href="/login/" class="btn-outline">Masuk Akun</a>
+            <a href="/daftar/" class="btn-outline">Daftar Baru</a>
+        {% endif %}
+    </div>
+
+    <div class="status-bar">
+        {% if user.is_authenticated %}
+            Status saat ini: <strong>Sudah login sebagai {{ user.username }}</strong>
+        {% else %}
+            Status saat ini: <strong>Tamu (belum login)</strong>. Klik "Buka Dashboard" untuk melihat proteksi aktif.
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
